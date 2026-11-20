@@ -1,0 +1,19 @@
+# Build output (make), compiled files can always be regenerated with make
+build/
+*.o
+*.d
+
+# Debug symbols clang creates on macOS
+*.dSYM/
+
+# Core dumps from crashes
+/core
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
