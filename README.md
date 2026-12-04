@@ -23,7 +23,7 @@ The server currently echoes back everything it receives, one client at a time.
 ## Roadmap
 
 - [x] Blocking echo server
-- [ ] HTTP request parsing
+- [x] HTTP request parsing
 - [ ] Static file serving
 - [ ] Multiple clients (fork / threads)
 - [ ] Event loop (kqueue)
