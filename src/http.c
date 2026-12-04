@@ -1,6 +1,8 @@
 #include "http.h"
-
-#include <string.h> // strchr, strpbrk, strlen, strcmp
+#include <string.h>    // strchr, strpbrk, strlen, strcmp
+#include <errno.h>     // errno, EINTR
+#include <unistd.h>    // read
+#include <sys/types.h> // ssize_t
 
 // Returns the next line starting at *cursor and moves *cursor past its "\r\n".
 // The '\r' is overwritten with '\0', so the returned line is a C string.
@@ -127,4 +129,57 @@ int http_parse_request(char *buf, size_t len, struct http_request *req)
     }
 
     return 0; // reached the blank line: request is valid
+}
+
+// Searches for the end of the HTTP request in buf[0..len-1].
+// Returns a pointer to the first '\r' of the "\r\n\r\n" sequence
+// or NULL if not found. The search is limited to len bytes.
+static char *search_end(char *buf, size_t len)
+{
+    char *p = buf;
+    char *end = buf + len;
+
+    while (p + 4 <= end)
+    {
+        if (p[0] == '\r' && p[1] == '\n' && p[2] == '\r' && p[3] == '\n')
+            return p;
+        p++;
+    }
+
+    // This means we reached the end of the buffer without finding "\r\n\r\n".
+    return NULL;
+}
+
+enum http_read_status http_read_request(int client_fd, char *buf, size_t cap, size_t *header_len)
+{
+    size_t used = 0;
+
+    while (1)
+    {
+        if (used == cap)
+            return HTTP_READ_TOO_LARGE;
+
+        ssize_t n = read(client_fd, buf + used, cap - used);
+
+        if (n < 0)
+        {
+            if (errno == EINTR)
+                continue;
+            return HTTP_READ_ERROR;
+        }
+
+        if (n == 0)
+            return HTTP_READ_CLOSED;
+
+        used += (size_t)n;
+
+        char *found = search_end(buf, used);
+
+        if (found != NULL)
+        {
+            // Means we reached the end of the HTTP request: "\r\n\r\n" found.
+            *header_len = (size_t)(found - buf) + 4;
+            return HTTP_READ_OK;
+        }
+    }
 }
