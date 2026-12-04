@@ -1,18 +1,18 @@
-// Accepts one client at a time and sends back every byte it receives
-// until the client closes the connection.
+// Accepts one client at a time, reads and parses one HTTP request,
+// logs it, sends a fixed response, and closes the connection.
 
+#include "http.h"
 #include <arpa/inet.h>  // htons, htonl, inet_ntop
 #include <errno.h>      // errno, EINTR
 #include <netinet/in.h> // struct sockaddr_in, INADDR_ANY
 #include <signal.h>     // signal, SIGPIPE
 #include <stdio.h>      // printf, perror
-#include <string.h>     // memset
+#include <string.h>     // memset, strlen
 #include <sys/socket.h> // socket, bind, listen, accept, setsockopt
 #include <unistd.h>     // read, write, close
 
-#define PORT 8080     // port number for the server
-#define BACKLOG 16    // queued connections waiting for accept()
-#define BUF_SIZE 4096 // bytes per read(); bounds the stack buffer
+#define PORT 8080  // port number for the server
+#define BACKLOG 16 // queued connections waiting for accept()
 
 // write() may send fewer bytes than asked (a "partial write"), so loop
 // until everything is sent. Returns 0 on success, -1 on error (errno set).
@@ -33,31 +33,54 @@ static int write_all(int fd, const char *buf, size_t len)
     return 0;
 }
 
-// Echo loop for one connected client. Returns when the client hangs up
-// or an error occurs. The caller owns client_fd and closes it.
+// Serves one HTTP request: read, parse, log, respond. Returns on success
+// or on any error. The caller owns client_fd and closes it.
 static void handle_client(int client_fd)
 {
-    char buf[BUF_SIZE];
-    for (;;)
+    char buf[HTTP_MAX_HEADER_BYTES];
+    size_t header_len;
+    struct http_request req;
+
+    // Read until the end of the headers ("\r\n\r\n")
+    enum http_read_status status = http_read_request(client_fd, buf, sizeof buf, &header_len);
+
+    switch (status)
     {
-        // read() returns >0 bytes read, 0 at EOF (peer closed), -1 on error.
-        // It returns whatever has arrived so far, not a full "message".
-        ssize_t n = read(client_fd, buf, sizeof buf);
-        if (n == 0)
-            return;
-        if (n < 0)
-        {
-            if (errno == EINTR)
-                continue;
-            perror("read");
-            return;
-        }
-        if (write_all(client_fd, buf, (size_t)n) < 0)
-        {
-            perror("write");
-            return;
-        }
+    case HTTP_READ_OK:
+        break;
+    case HTTP_READ_CLOSED:
+        return; // client left before sending a full request
+    case HTTP_READ_ERROR:
+        perror("read");
+        return;
+    case HTTP_READ_TOO_LARGE:
+        fprintf(stderr, "request too large\n");
+        return;
     }
+
+    // Parse only the header section, not the whole buffer
+    if (http_parse_request(buf, header_len, &req) < 0)
+    {
+        fprintf(stderr, "bad request\n");
+        return;
+    }
+
+    // Log what we parsed
+    printf("%s %s %s\n", req.method, req.path, req.version);
+    for (size_t i = 0; i < req.header_count; i++)
+        printf("  %s: %s\n", req.headers[i].key, req.headers[i].value);
+
+    // Fixed response for now; real status codes and files come in Stage 3
+    const char *response =
+        "HTTP/1.1 200 OK\r\n"
+        "Content-Type: text/plain\r\n"
+        "Content-Length: 3\r\n"
+        "Connection: close\r\n"
+        "\r\n"
+        "OK\n";
+
+    if (write_all(client_fd, response, strlen(response)) < 0)
+        perror("write");
 }
 
 // Creates a TCP socket listening on the given port.
@@ -126,7 +149,7 @@ int main(void)
     int listen_fd = create_listener(PORT);
     if (listen_fd < 0)
         return 1;
-    printf("echo server listening on port %d\n", PORT);
+    printf("http server listening on port %d\n", PORT);
 
     for (;;)
     {
