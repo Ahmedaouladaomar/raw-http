@@ -3,6 +3,7 @@
 #include <errno.h>     // errno, EINTR
 #include <unistd.h>    // read
 #include <sys/types.h> // ssize_t
+#include <stdio.h>
 
 // Returns the next line starting at *cursor and moves *cursor past its "\r\n".
 // The '\r' is overwritten with '\0', so the returned line is a C string.
@@ -182,4 +183,69 @@ enum http_read_status http_read_request(int client_fd, char *buf, size_t cap, si
             return HTTP_READ_OK;
         }
     }
+}
+
+int write_all(int fd, const char *buf, size_t len)
+{
+    size_t sent = 0;
+    while (sent < len)
+    {
+        // write() may send fewer bytes than asked (a partial write)
+        ssize_t n = write(fd, buf + sent, len - sent);
+
+        if (n < 0)
+        {
+            if (errno == EINTR)
+                continue; // interrupted by a signal before sending: retry
+            return -1;    // real error (e.g. EPIPE, ECONNRESET); caller logs it
+        }
+
+        sent += (size_t)n;
+    }
+
+    // Every byte was written
+    return 0;
+}
+
+int http_send_headers(int client_fd, int status_code, const char *status_text, const char *content_type, size_t content_length)
+{
+    char headers[HTTP_MAX_RESPONSE_HEADER_BYTES];
+
+    int headers_length = snprintf(
+        headers,
+        sizeof(headers),
+        "HTTP/1.1 %d %s\r\n"
+        "Content-Type: %s\r\n"
+        "Content-Length: %zu\r\n"
+        "Connection: close\r\n"
+        "\r\n",
+        status_code, status_text, content_type, content_length);
+
+    if (headers_length < 0 || (size_t)headers_length >= sizeof headers)
+    {
+        return -1;
+    }
+
+    if (write_all(client_fd, headers, headers_length) < 0)
+        return -1;
+
+    // At this point writing went right
+    return 0;
+}
+
+int http_send_error(int client_fd, int status_code, const char *status_text)
+{
+    char body[HTTP_MAX_ERROR_BODY_BYTES];
+
+    int body_len = snprintf(body, sizeof(body),
+                            "<html><body><h1>%d %s</h1></body></html>\r\n",
+                            status_code, status_text);
+
+    if (body_len < 0 || (size_t)body_len >= sizeof(body))
+        return -1;
+
+    if (http_send_headers(client_fd, status_code, status_text, "text/html", (size_t)body_len) < 0)
+        return -1;
+
+    return write_all(client_fd, body, (size_t)body_len);
 }

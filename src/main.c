@@ -14,25 +14,6 @@
 #define PORT 8080  // port number for the server
 #define BACKLOG 16 // queued connections waiting for accept()
 
-// write() may send fewer bytes than asked (a "partial write"), so loop
-// until everything is sent. Returns 0 on success, -1 on error (errno set).
-static int write_all(int fd, const char *buf, size_t len)
-{
-    size_t sent = 0;
-    while (sent < len)
-    {
-        ssize_t n = write(fd, buf + sent, len - sent); // number of bytes written
-        if (n < 0)
-        {
-            if (errno == EINTR)
-                continue; // interrupted by a signal: retry
-            return -1;    // real error, e.g. EPIPE, ECONNRESET
-        }
-        sent += (size_t)n;
-    }
-    return 0;
-}
-
 // Serves one HTTP request: read, parse, log, respond. Returns on success
 // or on any error. The caller owns client_fd and closes it.
 static void handle_client(int client_fd)
@@ -54,14 +35,20 @@ static void handle_client(int client_fd)
         perror("read");
         return;
     case HTTP_READ_TOO_LARGE:
-        fprintf(stderr, "request too large\n");
+        http_send_error(client_fd, 431, "Request Header Fields Too Large");
         return;
     }
 
     // Parse only the header section, not the whole buffer
     if (http_parse_request(buf, header_len, &req) < 0)
     {
-        fprintf(stderr, "bad request\n");
+        http_send_error(client_fd, 400, "Bad Request");
+        return;
+    }
+
+    if (strcmp(req.method, "GET") != 0)
+    {
+        http_send_error(client_fd, 405, "Method Not Allowed");
         return;
     }
 

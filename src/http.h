@@ -3,6 +3,8 @@
 #include <stddef.h>
 #define HTTP_MAX_HEADERS 32
 #define HTTP_MAX_HEADER_BYTES 8192
+#define HTTP_MAX_RESPONSE_HEADER_BYTES 1024
+#define HTTP_MAX_ERROR_BODY_BYTES 128
 
 enum http_read_status
 {
@@ -40,7 +42,7 @@ struct http_request
  *
  * Returns:
  *   An enum http_read_status indicating the result (HTTP_READ_OK,
- *   HTTP_READ_OK, HTTP_READ_TOO_LARGE, or HTTP_READ_ERROR).
+ *   HTTP_READ_CLOSED, HTTP_READ_TOO_LARGE, or HTTP_READ_ERROR).
  */
 enum http_read_status http_read_request(int fd, char *buf, size_t cap, size_t *header_len);
 
@@ -54,8 +56,52 @@ enum http_read_status http_read_request(int fd, char *buf, size_t cap, size_t *h
  *         the parsed request line and headers.
  *
  * Returns:
- *   0 on success, or a negative error code (e.g., -1) if the HTTP syntax is malformed.
+ *   0 on success, or -1 if the HTTP syntax is malformed.
  */
 int http_parse_request(char *buf, size_t len, struct http_request *req);
+
+/*
+ * Sends the status line and response headers, followed by the blank line
+ * that ends them. Does not send a body: the caller sends exactly
+ * 'content_length' bytes of body afterwards.
+ *
+ * Parameters:
+ *   client_fd      - The open client socket file descriptor to write to.
+ *   status_code    - HTTP status code, e.g. 200 or 404.
+ *   status_text    - Reason phrase matching the code, e.g. "Not Found".
+ *   content_type   - Value of the Content-Type header, e.g. "text/html".
+ *   content_length - Size of the body in bytes (Content-Length header).
+ *
+ * Returns:
+ *   0 on success, or -1 if the headers don't fit the buffer or writing fails.
+ */
+int http_send_headers(int client_fd, int status_code, const char *status_text, const char *content_type, size_t content_length);
+
+/*
+ * Sends a complete error response: headers plus a short HTML body
+ * showing the status code and text.
+ *
+ * Parameters:
+ *   client_fd   - The open client socket file descriptor to write to.
+ *   status_code - HTTP error status code, e.g. 400, 404, 405.
+ *   status_text - Reason phrase matching the code, e.g. "Bad Request".
+ *
+ * Returns:
+ *   0 on success, or -1 if building or writing the response fails.
+ */
+int http_send_error(int client_fd, int status_code, const char *status_text);
+
+/*
+ * Writes all 'len' bytes from 'buf' to 'fd', looping over partial writes.
+ *
+ * Parameters:
+ *   fd  - File descriptor to write to (e.g. a client socket).
+ *   buf - Bytes to send.
+ *   len - Number of bytes to send.
+ *
+ * Returns:
+ *   0 once every byte is written, or -1 on error (errno is set).
+ */
+int write_all(int fd, const char *buf, size_t len);
 
 #endif

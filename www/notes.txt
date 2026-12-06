@@ -1,0 +1,2 @@
+Plain text file.
+If the browser shows this as text (not a download), Content-Type is text/plain.

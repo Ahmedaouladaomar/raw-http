@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: -apple-system, system-ui, sans-serif;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+main {
+  max-width: 640px;
+  margin: 64px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+a { color: #2563eb; }
+
+code {
+  background: #f4f4f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* main.js adds this class, so green text means CSS and JS both loaded */
+.ok { color: #16a34a; }
