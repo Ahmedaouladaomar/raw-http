@@ -237,9 +237,11 @@ int http_send_error(int client_fd, int status_code, const char *status_text)
 {
     char body[HTTP_MAX_ERROR_BODY_BYTES];
 
-    int body_len = snprintf(body, sizeof(body),
-                            "<html><body><h1>%d %s</h1></body></html>\r\n",
-                            status_code, status_text);
+    int body_len = snprintf(
+        body,
+        sizeof(body),
+        "<html><body><h1>%d %s</h1></body></html>\r\n",
+        status_code, status_text);
 
     if (body_len < 0 || (size_t)body_len >= sizeof(body))
         return -1;

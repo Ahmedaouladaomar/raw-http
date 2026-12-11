@@ -15,16 +15,22 @@ Requires `clang` and `make` (macOS or Linux).
 ## Usage
 
 ```sh
-nc localhost 8080
+make run
 ```
 
-The server currently echoes back everything it receives, one client at a time.
+Then open http://localhost:8080 in a browser. The server serves files from `www/`
+with the right `Content-Type`, and answers errors with real status codes
+(400, 403, 404, 405, 431, 500). It handles one client at a time.
+
+```sh
+curl -v http://localhost:8080/about.html
+```
 
 ## Roadmap
 
 - [x] Blocking echo server
 - [x] HTTP request parsing
-- [ ] Static file serving
+- [x] Static file serving
 - [ ] Multiple clients (fork / threads)
 - [ ] Event loop (kqueue)
 - [ ] Keep-alive, timeouts, benchmarks
