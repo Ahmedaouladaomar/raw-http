@@ -1,17 +1,18 @@
-// raw-http: a blocking HTTP/1.1 server serving static files from www/.
-// Accepts one client at a time, reads and parses one request, sends the
-// requested file or an error response, logs one line, and closes the connection.
+// raw-http: an HTTP/1.1 server serving static files from www/.
+// The parent process accepts connections and forks one child per client.
+// Each child reads and parses one request, sends the requested file or an
+// error response, logs one line, closes the connection, and exits.
 
 #include "http.h"
 #include "static.h"
 #include <arpa/inet.h>  // htons, htonl, inet_ntop
 #include <errno.h>      // errno, EINTR
 #include <netinet/in.h> // struct sockaddr_in, INADDR_ANY
-#include <signal.h>     // signal, SIGPIPE
+#include <signal.h>     // signal, SIGPIPE, SIGCHLD
 #include <stdio.h>      // printf, perror
 #include <string.h>     // memset, strcmp
 #include <sys/socket.h> // socket, bind, listen, accept, setsockopt
-#include <unistd.h>     // close
+#include <unistd.h>     // fork, close, _exit
 
 #define PORT 8080      // port number for the server
 #define BACKLOG 16     // queued connections waiting for accept()
@@ -135,9 +136,19 @@ int main(void)
         return 1;
     }
 
+    // Children that exit would become zombies until the parent waits for them.
+    // Ignoring SIGCHLD tells the kernel to remove them right away.
+    if (signal(SIGCHLD, SIG_IGN) == SIG_ERR)
+    {
+        perror("signal");
+        return 1;
+    }
+
     int listen_fd = create_listener(PORT);
+
     if (listen_fd < 0)
         return 1;
+
     printf("http server listening on port %d\n", PORT);
 
     for (;;)
@@ -163,8 +174,43 @@ int main(void)
             snprintf(ip, sizeof ip, "?");
         }
 
-        handle_client(client_fd, ip);
+        // fork() duplicates this process. It returns twice:
+        //   in the child:  0
+        //   in the parent: the child's PID (> 0)
+        //   on failure:    -1, in the parent only (no child was created)
+        pid_t child_p = fork();
 
+        if (child_p < 0)
+        {
+            perror("fork");
+
+            if (close(client_fd) < 0)
+                perror("close");
+
+            continue;
+        }
+
+        if (child_p == 0)
+        {
+            // Child: serves this one client, then exits.
+            // It never accepts, so it doesn't need the listening socket.
+            if (close(listen_fd) < 0)
+                perror("close");
+
+            handle_client(client_fd, ip);
+
+            if (close(client_fd) < 0)
+                perror("close");
+
+            // _exit, not return/exit: the child must never fall back into the
+            // accept loop. It skips flushing stdio, which is fine because stdout
+            // is line-buffered (setvbuf above), so every log line is already out.
+            _exit(0);
+        }
+
+        // Parent: the child has its own copy of client_fd. Close ours, or the
+        // parent leaks one fd per connection and the connection stays open
+        // after the child closes its copy.
         if (close(client_fd) < 0)
             perror("close");
     }
