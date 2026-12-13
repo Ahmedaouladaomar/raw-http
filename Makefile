@@ -1,7 +1,7 @@
 # Every src/*.c becomes build/*.o, linked into build/server.
 CC      = clang
-CFLAGS  = -Wall -Wextra -g -fsanitize=address,undefined -MMD -MP
-LDFLAGS = -fsanitize=address,undefined
+CFLAGS  = -Wall -Wextra -g -pthread -fsanitize=address,undefined -MMD -MP
+LDFLAGS = -pthread -fsanitize=address,undefined
 
 SRC = $(wildcard src/*.c)
 OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
