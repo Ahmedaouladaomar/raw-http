@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="902" viewBox="0 0 760 902" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' role="img" aria-label="Benchmark: single-threaded vs fork vs threads" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="760" height="902" fill="#ffffff"/>
+<text x="24.0" y="36.0" fill="#191919" font-size="15" font-weight="600" text-anchor="start">Small file (756 B), requests per second</text>
+<text x="24.0" y="56.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">New connection per request. Higher is better.</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="84.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">Single-threaded</text>
+<rect x="163.0" y="74" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="181.0" y="84.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">fork (process per client)</text>
+<rect x="368.0" y="74" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="386.0" y="84.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">threads (thread per client)</text>
+<line x1="72" x2="736" y1="308.0" y2="308.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="312.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">0</text>
+<line x1="72" x2="736" y1="268.0" y2="268.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="272.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">20K</text>
+<line x1="72" x2="736" y1="228.0" y2="228.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="232.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">40K</text>
+<line x1="72" x2="736" y1="188.0" y2="188.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="192.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">60K</text>
+<line x1="72" x2="736" y1="148.0" y2="148.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="152.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">80K</text>
+<line x1="72" x2="736" y1="108.0" y2="108.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="112.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="end">100K</text>
+<path d="M147.7,308.0 V267.1 Q147.7,263.1 151.7,263.1 H165.7 Q169.7,263.1 169.7,267.1 V308.0 Z" fill="#257de0"/>
+<text x="158.7" y="257.1" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">22K</text>
+<path d="M171.7,308.0 V291.6 Q171.7,287.6 175.7,287.6 H189.7 Q193.7,287.6 193.7,291.6 V308.0 Z" fill="#f47230"/>
+<text x="182.7" y="281.6" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">10K</text>
+<path d="M195.7,308.0 V284.5 Q195.7,280.5 199.7,280.5 H213.7 Q217.7,280.5 217.7,284.5 V308.0 Z" fill="#00b894"/>
+<text x="206.7" y="274.5" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">14K</text>
+<text x="182.7" y="328.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="middle">1 client at once</text>
+<path d="M369.0,308.0 V140.7 Q369.0,136.7 373.0,136.7 H387.0 Q391.0,136.7 391.0,140.7 V308.0 Z" fill="#257de0"/>
+<text x="380.0" y="130.7" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">86K</text>
+<path d="M393.0,308.0 V233.3 Q393.0,229.3 397.0,229.3 H411.0 Q415.0,229.3 415.0,233.3 V308.0 Z" fill="#f47230"/>
+<text x="404.0" y="223.3" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">39K</text>
+<path d="M417.0,308.0 V178.1 Q417.0,174.1 421.0,174.1 H435.0 Q439.0,174.1 439.0,178.1 V308.0 Z" fill="#00b894"/>
+<text x="428.0" y="168.1" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">67K</text>
+<text x="404.0" y="328.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="middle">8 clients at once</text>
+<path d="M590.3,308.0 V138.3 Q590.3,134.3 594.3,134.3 H608.3 Q612.3,134.3 612.3,138.3 V308.0 Z" fill="#257de0"/>
+<text x="601.3" y="128.3" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">87K</text>
+<path d="M614.3,308.0 V230.9 Q614.3,226.9 618.3,226.9 H632.3 Q636.3,226.9 636.3,230.9 V308.0 Z" fill="#f47230"/>
+<text x="625.3" y="220.9" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">41K</text>
+<path d="M638.3,308.0 V193.9 Q638.3,189.9 642.3,189.9 H656.3 Q660.3,189.9 660.3,193.9 V308.0 Z" fill="#00b894"/>
+<text x="649.3" y="183.9" fill="#191919" font-size="11.5" font-weight="400" text-anchor="middle">59K</text>
+<text x="625.3" y="328.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="middle">64 clients at once</text>
+<text x="24.0" y="366.0" fill="#191919" font-size="15" font-weight="600" text-anchor="start">Large file (1 MB), 8 clients at once</text>
+<text x="24.0" y="386.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">Throughput. Higher is better.</text>
+<line x1="220.0" x2="220.0" y1="402" y2="504" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.0" y="520.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">0</text>
+<line x1="363.3" x2="363.3" y1="402" y2="504" stroke="#e7e7e7" stroke-width="1"/>
+<text x="363.3" y="520.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">5</text>
+<line x1="506.7" x2="506.7" y1="402" y2="504" stroke="#e7e7e7" stroke-width="1"/>
+<text x="506.7" y="520.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">10</text>
+<line x1="650.0" x2="650.0" y1="402" y2="504" stroke="#e7e7e7" stroke-width="1"/>
+<text x="650.0" y="520.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">15</text>
+<rect x="30" y="412.0" width="10" height="10" rx="2.5" fill="#257de0"/>
+<text x="46.0" y="421.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">Single-threaded</text>
+<path d="M220.0,406.0 H351.3 Q355.3,406.0 355.3,410.0 V424.0 Q355.3,428.0 351.3,428.0 H220.0 Z" fill="#257de0"/>
+<text x="363.3" y="421.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">4.7 GB/s</text>
+<rect x="30" y="448.0" width="10" height="10" rx="2.5" fill="#f47230"/>
+<text x="46.0" y="457.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">fork (process per client)</text>
+<path d="M220.0,442.0 H565.4 Q569.4,442.0 569.4,446.0 V460.0 Q569.4,464.0 565.4,464.0 H220.0 Z" fill="#f47230"/>
+<text x="577.4" y="457.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">12.2 GB/s</text>
+<rect x="30" y="484.0" width="10" height="10" rx="2.5" fill="#00b894"/>
+<text x="46.0" y="493.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">threads (thread per client)</text>
+<path d="M220.0,478.0 H608.4 Q612.4,478.0 612.4,482.0 V496.0 Q612.4,500.0 608.4,500.0 H220.0 Z" fill="#00b894"/>
+<text x="620.4" y="493.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">13.7 GB/s</text>
+<text x="24.0" y="554.0" fill="#191919" font-size="15" font-weight="600" text-anchor="start">Small file, 8 clients, while 100 idle clients stay connected</text>
+<text x="24.0" y="574.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">Requests per second. Idle clients connect and send nothing.</text>
+<line x1="220.0" x2="220.0" y1="590" y2="692" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.0" y="708.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">0</text>
+<line x1="327.5" x2="327.5" y1="590" y2="692" stroke="#e7e7e7" stroke-width="1"/>
+<text x="327.5" y="708.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">20K</text>
+<line x1="435.0" x2="435.0" y1="590" y2="692" stroke="#e7e7e7" stroke-width="1"/>
+<text x="435.0" y="708.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">40K</text>
+<line x1="542.5" x2="542.5" y1="590" y2="692" stroke="#e7e7e7" stroke-width="1"/>
+<text x="542.5" y="708.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">60K</text>
+<line x1="650.0" x2="650.0" y1="590" y2="692" stroke="#e7e7e7" stroke-width="1"/>
+<text x="650.0" y="708.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">80K</text>
+<rect x="30" y="600.0" width="10" height="10" rx="2.5" fill="#257de0"/>
+<text x="46.0" y="609.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">Single-threaded</text>
+
+<rect x="223" y="596" width="406" height="18" fill="#ffffff"/>
+<text x="228.0" y="609.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">0 (every request waited ~4.5 s for the idle clients to leave)</text>
+<rect x="30" y="636.0" width="10" height="10" rx="2.5" fill="#f47230"/>
+<text x="46.0" y="645.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">fork (process per client)</text>
+<path d="M220.0,630.0 H427.3 Q431.3,630.0 431.3,634.0 V648.0 Q431.3,652.0 427.3,652.0 H220.0 Z" fill="#f47230"/>
+<text x="439.3" y="645.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">39K req/s</text>
+<rect x="30" y="672.0" width="10" height="10" rx="2.5" fill="#00b894"/>
+<text x="46.0" y="681.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">threads (thread per client)</text>
+<path d="M220.0,666.0 H571.5 Q575.5,666.0 575.5,670.0 V684.0 Q575.5,688.0 571.5,688.0 H220.0 Z" fill="#00b894"/>
+<text x="583.5" y="681.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">66K req/s</text>
+<text x="24.0" y="742.0" fill="#191919" font-size="15" font-weight="600" text-anchor="start">Memory per idle connection</text>
+<text x="24.0" y="762.0" fill="#666666" font-size="12.5" font-weight="400" text-anchor="start">Process memory (PSS) with 300 idle clients. Lower is better.</text>
+<line x1="220.0" x2="220.0" y1="778" y2="844" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.0" y="860.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">0</text>
+<line x1="327.5" x2="327.5" y1="778" y2="844" stroke="#e7e7e7" stroke-width="1"/>
+<text x="327.5" y="860.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">10</text>
+<line x1="435.0" x2="435.0" y1="778" y2="844" stroke="#e7e7e7" stroke-width="1"/>
+<text x="435.0" y="860.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">20</text>
+<line x1="542.5" x2="542.5" y1="778" y2="844" stroke="#e7e7e7" stroke-width="1"/>
+<text x="542.5" y="860.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">30</text>
+<line x1="650.0" x2="650.0" y1="778" y2="844" stroke="#e7e7e7" stroke-width="1"/>
+<text x="650.0" y="860.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="middle">40</text>
+<rect x="30" y="788.0" width="10" height="10" rx="2.5" fill="#f47230"/>
+<text x="46.0" y="797.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">fork (process per client)</text>
+<path d="M220.0,782.0 H556.8 Q560.8,782.0 560.8,786.0 V800.0 Q560.8,804.0 556.8,804.0 H220.0 Z" fill="#f47230"/>
+<text x="568.8" y="797.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">31.7 KB</text>
+<rect x="30" y="824.0" width="10" height="10" rx="2.5" fill="#00b894"/>
+<text x="46.0" y="833.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start">threads (thread per client)</text>
+<path d="M220.0,818.0 H348.2 Q352.2,818.0 352.2,822.0 V836.0 Q352.2,840.0 348.2,840.0 H220.0 Z" fill="#00b894"/>
+<text x="360.2" y="833.5" fill="#191919" font-size="12.5" font-weight="400" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">12.3 KB</text>
+<text x="24.0" y="886.0" fill="#666666" font-size="11.5" font-weight="400" text-anchor="start">4-core Linux VM, gcc -O2, no sanitizers, median of 3 runs.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNjAyNDFiYS02ZWJlLTQyNTctYjVhOS0wOWY1OTFkNjc2YmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJboeBt2jmiIHDZT62d8wl8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZDNlNzJkYS1mNjE4LTRmZDItYTZmOC1lNjAyMWMxYzBkMjdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTyPVuyR+A1JunYtKZAgkegAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmX4iF6PWiFIbgXEEotxDyWo4qpGSdJUdJFFBkB7sl8ukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBMAt3FwWMx8iGIfq6n93wEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMl1Hl5gavpOXuUzLN4h9rGQtY6dRgIxDAh81H3NPBlmZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTAcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE2MDI0MWJhLTZlYmUtNDI1Ny1iNWE5LTA5ZjU5MWQ2NzZiYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM5OTdlYmE3LWQ3MjctNGU2Mi1iNWRkLTk4ODJkMGNkM2NmZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCZfiIXo9aIUhuBcQSi3EPJajiqkZJ0lR0kUUGQHuyXy6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggftFAfbIEAJ+n14xkJy7Hiwsd1GVqJK93Q1qQfLYeGviiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg34SPPWqpBH+zAyiYJ0U8M2Gg8piN3+SEIrgRYRxt9oN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLgZULww31DfsngFK/pL6zZ6JGTM/rlTnZoYeRs+jm2Eg7RJuWCXQ+CRZhHV5zDKH7F5LxWcAxcN4SNet+Ax67Y=</c2pa:manifest></metadata></svg>

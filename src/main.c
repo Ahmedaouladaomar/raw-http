@@ -16,9 +16,9 @@
 #include <unistd.h>     // close
 #include <pthread.h>    // pthread_create, pthread_detach
 
-#define PORT 8080      // port number for the server
-#define BACKLOG 16     // queued connections waiting for accept()
-#define DOC_ROOT "www" // folder whose files are served
+#define PORT 8080         // port number for the server
+#define BACKLOG SOMAXCONN // queued connections waiting for accept()
+#define DOC_ROOT "www"    // folder whose files are served
 
 // Serves one HTTP request: read, parse, respond, log one line.
 // 'client_ip' is only used for the log. The caller owns client_fd and closes it.
