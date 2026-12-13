@@ -65,6 +65,6 @@ median of 3 runs of 2 s each, with the load generator on the same machine.
 - [x] Blocking echo server
 - [x] HTTP request parsing
 - [x] Static file serving
-- [ ] Multiple clients (fork / threads)
+- [x] Multiple clients (fork / threads)
 - [ ] Event loop (kqueue)
 - [ ] Keep-alive, timeouts, benchmarks
